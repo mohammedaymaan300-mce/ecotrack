@@ -43,155 +43,179 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.25);
     }
 
-    /* 5-Second Opening Tree-Planting Intro Animation */
+    /* 3-Second Tree Planting Splash Animations */
+    @keyframes stemGrow {
+      0% { transform: scaleY(0); }
+      40% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1); }
+    }
+    @keyframes leafPop {
+      0%, 35% { transform: scale(0); opacity: 0; }
+      75% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes personArm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-14deg); }
+    }
+    @keyframes waterDrop {
+      0% { transform: translateY(0px); opacity: 0; }
+      30% { opacity: 1; }
+      85% { transform: translateY(28px); opacity: 1; }
+      100% { transform: translateY(34px); opacity: 0; }
+    }
+    @keyframes splashProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .animate-stem {
+      transform-origin: 150px 175px;
+      animation: stemGrow 2.6s ease-out forwards;
+    }
+    .animate-leaf-1 {
+      transform-origin: 150px 140px;
+      animation: leafPop 2.4s ease-out forwards;
+    }
+    .animate-leaf-2 {
+      transform-origin: 150px 122px;
+      animation: leafPop 2.7s ease-out forwards;
+    }
+    .animate-leaf-top {
+      transform-origin: 150px 105px;
+      animation: leafPop 2.9s ease-out forwards;
+    }
+    .animate-arm-left {
+      transform-origin: 96px 122px;
+      animation: personArm 1.1s ease-in-out infinite;
+    }
+    .animate-arm-right {
+      transform-origin: 204px 122px;
+      animation: personArm 1.1s ease-in-out infinite reverse;
+    }
+    .animate-drop-1 {
+      animation: waterDrop 1s ease-in infinite;
+    }
+    .animate-drop-2 {
+      animation: waterDrop 1s ease-in 0.4s infinite;
+    }
+    .animate-splash-bar {
+      animation: splashProgress 3s linear forwards;
+    }
+    .animate-sun {
+      transform-origin: 245px 45px;
+      animation: sunPulse 2s ease-in-out infinite;
+    }
     #introSplash {
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #introSplash.fade-out {
       opacity: 0;
       visibility: hidden;
-    }
-    @keyframes progressBar5s {
-      0% { width: 0%; }
-      100% { width: 100%; }
-    }
-    .animate-progress-5s {
-      animation: progressBar5s 5s linear forwards;
-    }
-    @keyframes growSapling {
-      0% { transform: scaleY(0.15) translateY(10px); opacity: 0.3; }
-      45% { transform: scaleY(0.75) translateY(2px); opacity: 1; }
-      100% { transform: scaleY(1) translateY(0px); opacity: 1; }
-    }
-    .animate-sapling {
-      transform-origin: bottom center;
-      animation: growSapling 3.8s ease-out forwards;
-    }
-    @keyframes popLeaf {
-      0%, 35% { transform: scale(0); opacity: 0; }
-      70% { transform: scale(1.12); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .animate-leaf {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: popLeaf 4.2s ease-out forwards;
-    }
-    @keyframes floatSparkle {
-      0%, 100% { transform: translateY(0px); opacity: 0.7; }
-      50% { transform: translateY(-7px); opacity: 1; }
-    }
-    .animate-sparkle {
-      animation: floatSparkle 2s ease-in-out infinite;
-    }
-    @keyframes planterWave {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-6deg); }
-    }
-    .animate-planter {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-      animation: planterWave 1.6s ease-in-out infinite;
+      pointer-events: none;
     }
   </style>
 </head>
 <body class="antialiased selection:bg-green-100 selection:text-green-900">
 
-  <!-- 5-Second Opening Animation Overlay: People Planting a Tree -->
-  <div id="introSplash" class="fixed inset-0 z-[100] bg-gradient-to-b from-emerald-50 via-green-50/95 to-white flex flex-col items-center justify-center px-4">
-    <button type="button" id="skipIntroBtn"
-      class="absolute top-5 right-5 text-xs font-semibold text-gray-500 hover:text-gray-800 bg-white/90 border border-gray-200 px-3.5 py-1.5 rounded-full shadow-sm transition">
-      Skip Intro
-    </button>
-
+  <!-- 3-Second Animated Tree Planting Intro Overlay (Shows on every open & refresh) -->
+  <div id="introSplash" class="fixed inset-0 z-[100] bg-gradient-to-b from-emerald-950 via-green-900 to-emerald-950 flex flex-col items-center justify-center px-6 text-white">
     <div class="max-w-md w-full text-center space-y-5">
-      <div class="mx-auto w-72 h-52 sm:w-80 sm:h-56 relative flex items-center justify-center">
-        <svg viewBox="0 0 360 240" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Soft Sky Glow & Sun -->
-          <circle cx="295" cy="48" r="24" fill="#FDE68A" opacity="0.85" />
-          <circle cx="295" cy="48" r="15" fill="#FBBF24" />
+      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-200">
+        <i data-lucide="sprout" class="w-3.5 h-3.5 text-emerald-400"></i>
+        Every Action Plants a Greener Tomorrow
+      </div>
 
-          <!-- Floating Clean Air Sparkles -->
-          <circle cx="115" cy="52" r="3.5" fill="#16A34A" class="animate-sparkle" />
-          <circle cx="180" cy="34" r="4" fill="#22C55E" class="animate-sparkle" />
-          <circle cx="242" cy="58" r="3" fill="#10B981" class="animate-sparkle" />
+      <!-- Animated SVG Scene: People Planting & Watering a Growing Tree -->
+      <div class="w-72 h-52 mx-auto bg-white/5 border border-white/10 rounded-3xl p-3 shadow-2xl backdrop-blur-sm">
+        <svg viewBox="0 0 300 205" class="w-full h-full overflow-visible">
+          <!-- Sun -->
+          <g class="animate-sun">
+            <circle cx="245" cy="45" r="18" fill="#fbbf24" opacity="0.95" />
+            <circle cx="245" cy="45" r="25" fill="#fbbf24" opacity="0.2" />
+          </g>
 
-          <!-- Ground & Soil Mound -->
-          <ellipse cx="180" cy="196" rx="148" ry="18" fill="#DCFCE7" />
-          <path d="M40 192 Q180 174 320 192 L320 212 L40 212 Z" fill="#854D0E" />
-          <path d="M128 188 Q180 172 232 188 Q180 196 128 188 Z" fill="#713F12" />
+          <!-- Clouds -->
+          <path d="M45 48 Q55 36 68 44 Q80 35 90 48 Z" fill="#ffffff" opacity="0.25" />
 
-          <!-- Person 1 (Left - Planting & Holding Sapling Base) -->
-          <g class="animate-planter">
-            <!-- Legs -->
-            <path d="M104 152 L96 188" stroke="#1E3A8A" stroke-width="8" stroke-linecap="round" />
-            <path d="M118 152 L128 188" stroke="#1E3A8A" stroke-width="8" stroke-linecap="round" />
-            <!-- Shoes -->
-            <ellipse cx="93" cy="190" rx="8" ry="4" fill="#111827" />
-            <ellipse cx="131" cy="190" rx="8" ry="4" fill="#111827" />
-            <!-- Torso -->
-            <rect x="98" y="114" width="26" height="40" rx="10" fill="#16A34A" />
+          <!-- Soil Mound & Ground -->
+          <rect x="15" y="175" width="270" height="14" rx="7" fill="#14532d" />
+          <ellipse cx="150" cy="175" rx="34" ry="9" fill="#78350f" />
+
+          <!-- Growing Tree Trunk -->
+          <g class="animate-stem">
+            <rect x="146" y="106" width="8" height="69" rx="4" fill="#92400e" />
+          </g>
+
+          <!-- Growing Tree Leaves / Canopy -->
+          <g class="animate-leaf-1">
+            <ellipse cx="132" cy="138" rx="16" ry="9" transform="rotate(-25 132 138)" fill="#22c55e" />
+            <ellipse cx="168" cy="138" rx="16" ry="9" transform="rotate(25 168 138)" fill="#16a34a" />
+          </g>
+          <g class="animate-leaf-2">
+            <ellipse cx="129" cy="118" rx="18" ry="10" transform="rotate(-20 129 118)" fill="#4ade80" />
+            <ellipse cx="171" cy="118" rx="18" ry="10" transform="rotate(20 171 118)" fill="#22c55e" />
+          </g>
+          <g class="animate-leaf-top">
+            <circle cx="150" cy="96" r="22" fill="#22c55e" />
+            <circle cx="138" cy="102" r="14" fill="#4ade80" />
+            <circle cx="162" cy="102" r="14" fill="#16a34a" />
+          </g>
+
+          <!-- Person 1 (Left - Planting & Watering) -->
+          <g>
             <!-- Head -->
-            <circle cx="111" cy="98" r="13" fill="#FDBA74" />
-            <!-- Hair -->
-            <path d="M98 96 Q111 81 124 96 Q116 90 98 96 Z" fill="#1F2937" />
-            <!-- Arm reaching toward tree -->
-            <path d="M122 124 L156 144" stroke="#FDBA74" stroke-width="7" stroke-linecap="round" />
-          </g>
-
-          <!-- Growing Tree in Center -->
-          <g class="animate-sapling">
-            <!-- Trunk -->
-            <path d="M180 186 L180 112" stroke="#78350F" stroke-width="8" stroke-linecap="round" />
-            <!-- Left & Right Branches -->
-            <path d="M180 142 L156 124" stroke="#78350F" stroke-width="5" stroke-linecap="round" />
-            <path d="M180 132 L206 114" stroke="#78350F" stroke-width="5" stroke-linecap="round" />
-          </g>
-
-          <!-- Lush Growing Leaves -->
-          <g class="animate-leaf">
-            <ellipse cx="180" cy="96" rx="28" ry="20" fill="#16A34A" />
-            <ellipse cx="152" cy="116" rx="20" ry="14" fill="#22C55E" />
-            <ellipse cx="208" cy="108" rx="22" ry="15" fill="#22C55E" />
-            <ellipse cx="180" cy="78" rx="18" ry="14" fill="#4ADE80" />
-          </g>
-
-          <!-- Person 2 (Right - Watering / Nurturing) -->
-          <g class="animate-planter">
+            <circle cx="88" cy="102" r="10" fill="#fde68a" />
+            <!-- Body -->
+            <rect x="80" y="114" width="16" height="32" rx="6" fill="#34d399" />
             <!-- Legs -->
-            <path d="M242 152 L234 188" stroke="#334155" stroke-width="8" stroke-linecap="round" />
-            <path d="M256 152 L264 188" stroke="#334155" stroke-width="8" stroke-linecap="round" />
-            <!-- Shoes -->
-            <ellipse cx="231" cy="190" rx="8" ry="4" fill="#111827" />
-            <ellipse cx="267" cy="190" rx="8" ry="4" fill="#111827" />
-            <!-- Torso -->
-            <rect x="236" y="114" width="26" height="40" rx="10" fill="#059669" />
-            <!-- Head -->
-            <circle cx="249" cy="98" r="13" fill="#FDBA74" />
-            <!-- Hair -->
-            <path d="M236 96 Q249 81 262 96 Q254 90 236 96 Z" fill="#1F2937" />
-            <!-- Arm holding watering can -->
-            <path d="M238 124 L212 134" stroke="#FDBA74" stroke-width="7" stroke-linecap="round" />
-            <!-- Watering Can -->
-            <rect x="192" y="124" width="22" height="16" rx="4" fill="#38BDF8" />
-            <path d="M192 130 L178 138" stroke="#0284C7" stroke-width="4" stroke-linecap="round" />
+            <line x1="84" y1="146" x2="80" y2="175" stroke="#065f46" stroke-width="5" stroke-linecap="round" />
+            <line x1="92" y1="146" x2="98" y2="175" stroke="#065f46" stroke-width="5" stroke-linecap="round" />
+            <!-- Animated Arm with Watering Can -->
+            <g class="animate-arm-left">
+              <line x1="95" y1="120" x2="116" y2="132" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round" />
+              <rect x="113" y="126" width="13" height="10" rx="2" fill="#38bdf8" />
+              <line x1="126" y1="129" x2="134" y2="124" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+            </g>
             <!-- Water Droplets -->
-            <circle cx="172" cy="146" r="2.5" fill="#38BDF8" class="animate-sparkle" />
-            <circle cx="166" cy="155" r="2.5" fill="#38BDF8" class="animate-sparkle" />
+            <circle cx="137" cy="130" r="2" fill="#7dd3fc" class="animate-drop-1" />
+            <circle cx="141" cy="134" r="2" fill="#38bdf8" class="animate-drop-2" />
+          </g>
+
+          <!-- Person 2 (Right - Firming Soil / Supporting Sapling) -->
+          <g>
+            <!-- Head -->
+            <circle cx="212" cy="102" r="10" fill="#fed7aa" />
+            <!-- Body -->
+            <rect x="204" y="114" width="16" height="32" rx="6" fill="#fbbf24" />
+            <!-- Legs -->
+            <line x1="208" y1="146" x2="202" y2="175" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" />
+            <line x1="216" y1="146" x2="220" y2="175" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" />
+            <!-- Animated Arm -->
+            <g class="animate-arm-right">
+              <line x1="205" y1="120" x2="184" y2="136" stroke="#fed7aa" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="184" y1="136" x2="172" y2="168" stroke="#d1d5db" stroke-width="3" stroke-linecap="round" />
+            </g>
           </g>
         </svg>
       </div>
 
       <div>
-        <div class="inline-flex items-center gap-1.5 bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
-          <i data-lucide="sprout" class="w-3.5 h-3.5"></i> Every Action Counts
-        </div>
-        <h2 class="text-2xl font-extrabold text-gray-900">Planting a Greener Tomorrow</h2>
-        <p class="text-sm text-gray-600 mt-1">Cut emissions, plant trees, and unlock real-world rewards on EcoTrack.</p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-white">EcoTrack</h2>
+        <p class="text-xs text-emerald-200 mt-1">Cut Carbon • Earn Fuel &amp; Power Rewards • Plant Real Trees</p>
       </div>
 
-      <div class="w-56 mx-auto h-1.5 bg-green-100 rounded-full overflow-hidden">
-        <div class="h-full bg-green-600 rounded-full animate-progress-5s"></div>
+      <!-- 3-Second Progress Bar -->
+      <div class="max-w-xs mx-auto space-y-2">
+        <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+          <div class="h-full bg-emerald-400 rounded-full animate-splash-bar"></div>
+        </div>
+        <button type="button" id="skipSplashBtn" class="text-[11px] text-emerald-300/80 hover:text-white underline">
+          Enter Dashboard
+        </button>
       </div>
     </div>
   </div>
@@ -205,9 +229,10 @@
         </div>
         <span class="text-xl font-bold tracking-tight text-gray-900">EcoTrack</span>
       </a>
-      <div class="flex items-center gap-2.5">
-        <a href="#rewards-claim" class="hidden sm:inline-flex items-center gap-1.5 bg-green-50 hover:bg-green-100 text-green-700 font-semibold text-xs px-3.5 py-2 rounded-lg border border-green-200 transition">
-          <i data-lucide="gift" class="w-3.5 h-3.5"></i> Claim Perks
+      <div class="flex items-center gap-3">
+        <a href="#rewards" class="hidden sm:inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-xs px-3 py-2 rounded-lg transition">
+          <i data-lucide="award" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span id="navEcoPoints">0</span> EcoPoints
         </a>
         <a href="#data-entry" class="bg-green-600 hover:bg-green-700 text-white font-semibold text-sm px-4 py-2 rounded-lg transition shadow-sm">
           Get Started
@@ -217,20 +242,27 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="pt-14 pb-12 px-4 sm:px-6 text-center max-w-4xl mx-auto">
+  <section class="pt-14 pb-10 px-4 sm:px-6 text-center max-w-4xl mx-auto">
+    <div class="inline-flex items-center gap-2 bg-green-100/80 text-green-800 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5">
+      <i data-lucide="gift" class="w-3.5 h-3.5 text-green-600"></i>
+      Reduce Emissions → Claim Petrol Pump, Electricity Bill &amp; Tree Planting Rewards
+    </div>
     <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
       Intelligent <span class="text-green-600">Carbon</span><br>
       <span class="text-green-600">Emission</span><br class="sm:hidden"> Management
     </h1>
     <p class="mt-5 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-      AI-powered platform to track, forecast, and reduce your carbon footprint—turning every reduction into real-world rewards and tree-planting impact.
+      Track your footprint, stay within safe carbon limits, and turn every reduction into real discounts at petrol pumps, electricity bill payments, and sponsored tree plantations.
     </p>
-    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto">
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-lg mx-auto">
       <a href="#data-entry" class="w-full sm:w-auto flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
         <i data-lucide="plus-square" class="w-4 h-4"></i> Enter Data
       </a>
-      <a href="#rewards-claim" class="w-full sm:w-auto flex-1 bg-white hover:bg-gray-50 text-gray-800 font-semibold py-3 px-6 rounded-xl border border-gray-200 shadow-sm transition flex items-center justify-center gap-2">
-        <i data-lucide="award" class="w-4 h-4 text-green-600"></i> Claim Rewards
+      <a href="#rewards" class="w-full sm:w-auto flex-1 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+        <i data-lucide="award" class="w-4 h-4"></i> Claim Rewards
+      </a>
+      <a href="#analytics" class="w-full sm:w-auto flex-1 bg-white hover:bg-gray-50 text-gray-800 font-semibold py-3 px-6 rounded-xl border border-gray-200 shadow-sm transition flex items-center justify-center">
+        View Analytics
       </a>
     </div>
   </section>
@@ -246,24 +278,24 @@
         <p class="text-sm text-gray-500 mt-1.5 leading-relaxed">Enter monthly metrics directly or upload your CSV file anytime</p>
       </div>
       <div class="bg-white rounded-2xl p-6 border border-green-100/80 shadow-sm text-center">
-        <div class="w-11 h-11 mx-auto rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-4">
-          <i data-lucide="fuel" class="w-5 h-5"></i>
+        <div class="w-11 h-11 mx-auto rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-4">
+          <i data-lucide="shield-alert" class="w-5 h-5"></i>
         </div>
-        <h3 class="font-bold text-gray-900 text-base">Real-World Claim Perks</h3>
-        <p class="text-sm text-gray-500 mt-1.5 leading-relaxed">Unlock petrol pump savings, electricity bill credits &amp; tree badges</p>
+        <h3 class="font-bold text-gray-900 text-base">Smart Emission Limits</h3>
+        <p class="text-sm text-gray-500 mt-1.5 leading-relaxed">Automatic alerts &amp; instant control plans if you cross safe caps</p>
       </div>
       <div class="bg-white rounded-2xl p-6 border border-green-100/80 shadow-sm text-center">
-        <div class="w-11 h-11 mx-auto rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-4">
-          <i data-lucide="lightbulb" class="w-5 h-5"></i>
+        <div class="w-11 h-11 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+          <i data-lucide="gift" class="w-5 h-5"></i>
         </div>
-        <h3 class="font-bold text-gray-900 text-base">Smart Reduction Ways</h3>
-        <p class="text-sm text-gray-500 mt-1.5 leading-relaxed">Clear steps to cut emissions across fuel, power, gas &amp; fleet</p>
+        <h3 class="font-bold text-gray-900 text-base">Real-World Rewards</h3>
+        <p class="text-sm text-gray-500 mt-1.5 leading-relaxed">Redeem EcoPoints at petrol pumps, electric bills &amp; tree drives</p>
       </div>
     </div>
   </section>
 
   <!-- Dual Data Entry Section (Manual Entry + CSV Upload) -->
-  <section id="data-entry" class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+  <section id="data-entry" class="max-w-3xl mx-auto px-4 sm:px-6 pb-14">
     <div class="bg-white rounded-2xl p-6 sm:p-8 border border-green-100 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -302,29 +334,33 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="electricityInput" class="block text-sm font-semibold text-gray-700 mb-1.5">
-                Electricity (kWh)
+              <label for="electricityInput" class="flex items-center justify-between text-sm font-semibold text-gray-700 mb-1.5">
+                <span>Electricity (kWh)</span>
+                <span class="text-[11px] font-medium text-gray-400">Safe Limit: ≤ 8,000 kWh</span>
               </label>
-              <input type="number" id="electricityInput" step="any" min="0" placeholder="e.g. 12000"
+              <input type="number" id="electricityInput" step="any" min="0" placeholder="e.g. 5200"
                 class="w-full rounded-xl border border-gray-200 bg-gray-50/60 px-3.5 py-2.5 text-sm text-gray-900 focus:bg-white focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition">
             </div>
             <div>
-              <label for="fuelInput" class="block text-sm font-semibold text-gray-700 mb-1.5">
-                Fuel Used in Vehicle (Liters)
+              <label for="fuelInput" class="flex items-center justify-between text-sm font-semibold text-gray-700 mb-1.5">
+                <span>Fuel Used in Vehicle (Liters)</span>
+                <span class="text-[11px] font-medium text-gray-400">Safe Limit: ≤ 600 L</span>
               </label>
               <input type="number" id="fuelInput" step="any" min="0" placeholder="e.g. 350"
                 class="w-full rounded-xl border border-gray-200 bg-gray-50/60 px-3.5 py-2.5 text-sm text-gray-900 focus:bg-white focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition">
             </div>
             <div>
-              <label for="gasInput" class="block text-sm font-semibold text-gray-700 mb-1.5">
-                Natural Gas (m³)
+              <label for="gasInput" class="flex items-center justify-between text-sm font-semibold text-gray-700 mb-1.5">
+                <span>Natural Gas (m³)</span>
+                <span class="text-[11px] font-medium text-gray-400">Safe Limit: ≤ 500 m³</span>
               </label>
-              <input type="number" id="gasInput" step="any" min="0" placeholder="e.g. 500"
+              <input type="number" id="gasInput" step="any" min="0" placeholder="e.g. 220"
                 class="w-full rounded-xl border border-gray-200 bg-gray-50/60 px-3.5 py-2.5 text-sm text-gray-900 focus:bg-white focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition">
             </div>
             <div>
-              <label for="fleetInput" class="block text-sm font-semibold text-gray-700 mb-1.5">
-                Fleet Distance (km)
+              <label for="fleetInput" class="flex items-center justify-between text-sm font-semibold text-gray-700 mb-1.5">
+                <span>Fleet Distance (km)</span>
+                <span class="text-[11px] font-medium text-gray-400">Safe Limit: ≤ 5,000 km</span>
               </label>
               <input type="number" id="fleetInput" step="any" min="0" placeholder="e.g. 2400"
                 class="w-full rounded-xl border border-gray-200 bg-gray-50/60 px-3.5 py-2.5 text-sm text-gray-900 focus:bg-white focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition">
@@ -379,11 +415,11 @@
       <div class="mt-6 bg-gray-50 border border-gray-200/80 rounded-xl p-4 flex items-start gap-3">
         <i data-lucide="shield-check" class="w-4 h-4 text-green-600 mt-0.5 shrink-0"></i>
         <p class="text-xs text-gray-600 leading-relaxed">
-          <span class="font-semibold text-gray-800">Private &amp; Permanent on Your Device:</span> Your entries stay saved locally in this browser even after refreshing or closing the page. Enter at least one value among Electricity, Fuel Used in Vehicle, Natural Gas, or Fleet Distance.
+          <span class="font-semibold text-gray-800">Private &amp; Permanent on Your Device:</span> Your entries, limit settings, and claimed reward vouchers stay saved locally in this browser even after refreshing or closing the page.
         </p>
       </div>
 
-      <!-- Saved Personal Records List -->
+      <!-- Saved Personal Records List (Shown once user adds data) -->
       <div id="savedRecordsContainer" class="hidden mt-6 pt-6 border-t border-gray-100">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-bold text-gray-900">Your Saved Monthly Records (<span id="recordCountLabel">0</span>)</h3>
@@ -406,6 +442,222 @@
           </table>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- NEW: Emission Safety Limits & Control Action Plan Section -->
+  <section id="limits-monitor" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 space-y-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-extrabold text-gray-900">Emission Safety Limits &amp; Control Plan</h2>
+      <p class="text-sm sm:text-base text-gray-500 mt-1.5">Set your maximum safe carbon threshold — if you cross it, get immediate corrective steps</p>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-green-100 shadow-sm space-y-6">
+      <!-- Limit Configuration Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-green-700">Monthly Carbon Budget Cap</span>
+          <h3 class="text-lg font-bold text-gray-900 mt-0.5">Maximum Safe Monthly Limit: <span id="displayMonthlyCap" class="text-green-600">8.0</span> tCO₂e</h3>
+          <p class="text-xs text-gray-500 mt-0.5">Stay below this limit every month to unlock bonus EcoPoints &amp; avoid red-zone alerts</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <label for="monthlyCapInput" class="text-xs font-semibold text-gray-700 whitespace-nowrap">Set Cap (tCO₂e):</label>
+          <input type="number" id="monthlyCapInput" step="0.5" min="0.5" value="8.0"
+            class="w-24 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-bold text-gray-900 focus:bg-white focus:border-green-500 outline-none">
+          <button type="button" id="saveCapBtn"
+            class="bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
+            Update Cap
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Limit Progress Meter -->
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold mb-2">
+          <span id="capStatusLabel" class="text-gray-700">Latest Month Usage: 0.0 / 8.0 tCO₂e</span>
+          <span id="capStatusBadge" class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-800">Within Safe Limit</span>
+        </div>
+        <div class="w-full h-3.5 bg-gray-100 rounded-full overflow-hidden">
+          <div id="capProgressBar" class="h-full bg-green-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Category-Wise Threshold Bars -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl border border-gray-100 bg-gray-50/70">
+          <div class="flex justify-between text-xs font-semibold text-gray-700">
+            <span>Electricity Cap</span>
+            <span id="limElecText">0 / 4.0 t</span>
+          </div>
+          <div class="w-full h-2 bg-gray-200 rounded-full mt-2 overflow-hidden">
+            <div id="limElecBar" class="h-full bg-green-600 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-1.5">Limit: 8,000 kWh/mo</p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-gray-100 bg-gray-50/70">
+          <div class="flex justify-between text-xs font-semibold text-gray-700">
+            <span>Vehicle Fuel Cap</span>
+            <span id="limFuelText">0 / 1.6 t</span>
+          </div>
+          <div class="w-full h-2 bg-gray-200 rounded-full mt-2 overflow-hidden">
+            <div id="limFuelBar" class="h-full bg-green-600 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-1.5">Limit: 600 Liters/mo</p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-gray-100 bg-gray-50/70">
+          <div class="flex justify-between text-xs font-semibold text-gray-700">
+            <span>Natural Gas Cap</span>
+            <span id="limGasText">0 / 1.0 t</span>
+          </div>
+          <div class="w-full h-2 bg-gray-200 rounded-full mt-2 overflow-hidden">
+            <div id="limGasBar" class="h-full bg-green-600 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-1.5">Limit: 500 m³/mo</p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-gray-100 bg-gray-50/70">
+          <div class="flex justify-between text-xs font-semibold text-gray-700">
+            <span>Fleet Distance Cap</span>
+            <span id="limFleetText">0 / 1.0 t</span>
+          </div>
+          <div class="w-full h-2 bg-gray-200 rounded-full mt-2 overflow-hidden">
+            <div id="limFleetBar" class="h-full bg-green-600 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-1.5">Limit: 5,000 km/mo</p>
+        </div>
+      </div>
+
+      <!-- Dynamic Alert Box: What to Do If Limit Is Exceeded -->
+      <div id="limitExceededAlert" class="hidden rounded-2xl bg-red-50 border border-red-200 p-5 space-y-3">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-red-900 text-base" id="alertHeadline">Warning: Carbon Limit Exceeded!</h4>
+            <p class="text-xs text-red-700 mt-0.5" id="alertSubtext">You have crossed your safe threshold. Follow these immediate recovery actions to bring emissions back under control:</p>
+          </div>
+        </div>
+        <ul id="recoveryStepsList" class="space-y-2 text-xs text-red-900 pl-2"></ul>
+      </div>
+
+      <!-- Safe Zone Positive Reinforcement -->
+      <div id="limitSafeAlert" class="rounded-2xl bg-emerald-50/80 border border-emerald-200/80 p-4 flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+        <p class="text-xs text-emerald-900 leading-relaxed">
+          <span class="font-bold">Safe Zone Active:</span> Keep your monthly total under <strong id="safeCapInline">8.0 tCO₂e</strong> to earn <strong>+250 bonus EcoPoints</strong> every month and unlock instant petrol pump &amp; electricity bill discounts below.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: Claimable Real-World Rewards & Eco-Incentives Section -->
+  <section id="rewards" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 space-y-6">
+    <div class="text-center">
+      <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> Why Use EcoTrack Daily?
+      </div>
+      <h2 class="text-3xl font-extrabold text-gray-900">Turn Carbon Savings Into Real Rewards</h2>
+      <p class="text-sm sm:text-base text-gray-500 mt-1.5 max-w-2xl mx-auto">
+        Every ton of CO₂ you save or stay below limit earns <strong>EcoPoints</strong> — claimable directly at partner petrol pumps, electricity bill payments, and tree planting drives.
+      </p>
+    </div>
+
+    <!-- User EcoPoints Wallet Banner -->
+    <div class="bg-gradient-to-r from-emerald-900 via-green-800 to-emerald-900 rounded-2xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <span class="text-xs uppercase tracking-wider font-semibold text-emerald-300">Your Personal Green Wallet</span>
+        <div class="flex items-baseline gap-3">
+          <span id="walletPointsDisplay" class="text-4xl sm:text-5xl font-extrabold">0</span>
+          <span class="text-base font-semibold text-emerald-200">EcoPoints Available</span>
+        </div>
+        <p id="walletSubtext" class="text-xs text-emerald-100/90">
+          Log your monthly usage or reduce emissions vs. previous month to earn points automatically!
+        </p>
+      </div>
+
+      <div class="bg-white/10 border border-white/15 rounded-xl p-4 text-xs space-y-1.5 max-w-xs w-full">
+        <div class="font-bold text-emerald-200">How You Earn Points:</div>
+        <div class="flex justify-between"><span>• Log a month within safe cap:</span><span class="font-bold text-white">+250 pts</span></div>
+        <div class="flex justify-between"><span>• Cut emissions vs. last month:</span><span class="font-bold text-white">+400 pts</span></div>
+        <div class="flex justify-between"><span>• Zero vehicle fuel / EV month:</span><span class="font-bold text-white">+300 pts</span></div>
+      </div>
+    </div>
+
+    <!-- 3 Claimable Reward Cards (Petrol Pump, Electric Bill, Tree Planting) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Reward 1: Petrol Pump Cashback -->
+      <div class="bg-white rounded-2xl p-6 border border-green-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i data-lucide="fuel" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">200 EcoPoints</span>
+          </div>
+          <h3 class="font-bold text-gray-900 text-base">Petrol Pump Fuel Voucher</h3>
+          <p class="text-xs text-gray-600 mt-2 leading-relaxed">
+            Cut your monthly vehicle fuel consumption and claim an instant <strong>₹150 / $5 Fuel Cashback QR Code</strong> redeemable at partner petrol pumps &amp; EV charging stations.
+          </p>
+        </div>
+        <button type="button" onclick="claimReward('Petrol Pump Fuel Voucher', 200, 'PETROL')"
+          class="mt-5 w-full bg-green-600 hover:bg-green-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition flex items-center justify-center gap-1.5">
+          <i data-lucide="ticket" class="w-4 h-4"></i> Claim Petrol Pump Credit
+        </button>
+      </div>
+
+      <!-- Reward 2: Electric Bill Rebate -->
+      <div class="bg-white rounded-2xl p-6 border border-green-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full">250 EcoPoints</span>
+          </div>
+          <h3 class="font-bold text-gray-900 text-base">Electricity Bill Payment Discount</h3>
+          <p class="text-xs text-gray-600 mt-2 leading-relaxed">
+            Keep electricity usage below 8,000 kWh or reduce grid power by 10% to claim a <strong>₹250 / $8 Utility Bill Rebate Code</strong> on your next electric bill payment.
+          </p>
+        </div>
+        <button type="button" onclick="claimReward('Electricity Bill Rebate', 250, 'POWER')"
+          class="mt-5 w-full bg-green-600 hover:bg-green-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition flex items-center justify-center gap-1.5">
+          <i data-lucide="receipt" class="w-4 h-4"></i> Claim Electric Bill Rebate
+        </button>
+      </div>
+
+      <!-- Reward 3: Plant Real Trees -->
+      <div class="bg-white rounded-2xl p-6 border border-green-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="trees" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">150 EcoPoints</span>
+          </div>
+          <h3 class="font-bold text-gray-900 text-base">Plant 3 Geo-Tagged Trees</h3>
+          <p class="text-xs text-gray-600 mt-2 leading-relaxed">
+            Convert your carbon reduction into <strong>3 Real Saplings Planted in Your Name</strong> with a digital green certificate to offset remaining emissions.
+          </p>
+        </div>
+        <button type="button" onclick="claimReward('3 Geo-Tagged Trees Plantation', 150, 'TREE')"
+          class="mt-5 w-full bg-green-600 hover:bg-green-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition flex items-center justify-center gap-1.5">
+          <i data-lucide="sprout" class="w-4 h-4"></i> Claim Tree Plantation
+        </button>
+      </div>
+    </div>
+
+    <!-- Claimed Vouchers History (Saved Permanently on Device) -->
+    <div id="claimedVouchersBox" class="hidden bg-white rounded-2xl p-6 border border-amber-200 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+          <i data-lucide="badge-check" class="w-4 h-4 text-green-600"></i> Your Claimed Reward Vouchers (Saved on Device)
+        </h3>
+        <span class="text-[11px] text-gray-500">Show code at checkout / partner station</span>
+      </div>
+      <div id="claimedVouchersList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </div>
   </section>
 
@@ -479,149 +731,6 @@
       </div>
       <div id="wrapSourceBar" class="hidden mt-6 h-72">
         <canvas id="sourceBarChart"></canvas>
-      </div>
-    </div>
-  </section>
-
-  <!-- Claim Rewards & Real-World Perks Section -->
-  <section id="rewards-claim" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 space-y-6">
-    <div class="bg-gradient-to-br from-green-600 to-emerald-700 rounded-3xl p-6 sm:p-8 text-white shadow-md">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 bg-white/15 text-green-50 text-xs font-bold px-3 py-1 rounded-full">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Reduce &amp; Claim Real Benefits
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2.5">What You Can Claim When You Cut Emissions</h2>
-          <p class="text-sm text-green-50/90 mt-1 max-w-2xl">
-            Every drop in vehicle fuel or electricity usage—and every tree planted—unlocks claimable green credits for petrol pump savings, electricity bill rebates, and tree certificates.
-          </p>
-        </div>
-        <div class="bg-white/15 backdrop-blur rounded-2xl p-4 min-w-[210px] border border-white/20">
-          <div class="text-xs text-green-100 font-medium">Your Green Credits</div>
-          <div id="greenCreditsTotal" class="text-3xl font-extrabold mt-1">0 pts</div>
-          <div id="claimedCountLabel" class="text-xs text-green-100/90 mt-1">0 perks claimed</div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-7">
-        <!-- Claim Card 1: Petrol Pump -->
-        <div class="bg-white text-gray-900 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                <i data-lucide="fuel" class="w-5 h-5"></i>
-              </div>
-              <span class="text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-0.5 rounded-full">Petrol Pump</span>
-            </div>
-            <h3 class="font-bold text-base mt-3.5">Petrol Pump Fuel Rebate</h3>
-            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-              Reduce monthly <strong>Fuel Used in Vehicle</strong> (liters) or combine trips to claim fuel cashback / eco-pump discount vouchers.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-            <span class="text-xs font-semibold text-green-700">+150 Green Pts</span>
-            <button type="button" data-claim-id="petrol"
-              class="claim-perk-btn bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
-              Claim Perk
-            </button>
-          </div>
-        </div>
-
-        <!-- Claim Card 2: Electricity Bill -->
-        <div class="bg-white text-gray-900 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
-                <i data-lucide="zap" class="w-5 h-5"></i>
-              </div>
-              <span class="text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full">Electricity Bill</span>
-            </div>
-            <h3 class="font-bold text-base mt-3.5">Electricity Bill Credit</h3>
-            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-              Cut monthly <strong>Electricity (kWh)</strong> usage through off-peak scheduling, LEDs &amp; solar to claim utility bill payment credits.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-            <span class="text-xs font-semibold text-green-700">+120 Green Pts</span>
-            <button type="button" data-claim-id="electricity"
-              class="claim-perk-btn bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
-              Claim Perk
-            </button>
-          </div>
-        </div>
-
-        <!-- Claim Card 3: Tree Planting -->
-        <div class="bg-white text-gray-900 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
-                <i data-lucide="trees" class="w-5 h-5"></i>
-              </div>
-              <span class="text-[11px] font-bold bg-green-50 text-green-700 border border-green-200 px-2.5 py-0.5 rounded-full">Tree Planting</span>
-            </div>
-            <h3 class="font-bold text-base mt-3.5">Tree Plantation Drive</h3>
-            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-              Plant &amp; log saplings around your home, campus, or neighborhood to claim tree-guardian badges and carbon-offset milestones.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-            <span class="text-xs font-semibold text-green-700">+200 Green Pts</span>
-            <button type="button" data-claim-id="trees"
-              class="claim-perk-btn bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
-              Claim Perk
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div id="claimStatusBanner" class="hidden mt-5 bg-white/15 border border-white/25 rounded-xl px-4 py-2.5 text-xs font-medium text-white"></div>
-    </div>
-
-    <!-- Practical Ways & Suggestions People Can Use to Reduce Emissions -->
-    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-green-100/80 shadow-sm space-y-5">
-      <div>
-        <h3 class="text-xl font-bold text-gray-900">Practical Ways People Can Reduce Carbon Emissions</h3>
-        <p class="text-xs sm:text-sm text-gray-500 mt-1">
-          Simple daily habits and operational steps that lower your numbers and help you qualify for rewards
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-        <div class="p-4 rounded-xl bg-green-50/60 border border-green-100">
-          <div class="font-bold text-gray-900 flex items-center gap-2">
-            <i data-lucide="car" class="w-4 h-4 text-green-600"></i> Cut Vehicle Fuel &amp; Fleet km
-          </div>
-          <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-            Maintain steady speeds (50–70 km/h), keep tire pressure properly inflated, turn off engines at long stops, and combine errands into one trip to reduce vehicle fuel liters and fleet distance.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-green-50/60 border border-green-100">
-          <div class="font-bold text-gray-900 flex items-center gap-2">
-            <i data-lucide="plug-zap" class="w-4 h-4 text-green-600"></i> Lower Monthly Electricity (kWh)
-          </div>
-          <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-            Switch to 5-star / inverter appliances and LED lighting, set AC temperatures to 24–26°C, unplug idle chargers/equipment, and add rooftop solar where possible.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-green-50/60 border border-green-100">
-          <div class="font-bold text-gray-900 flex items-center gap-2">
-            <i data-lucide="flame" class="w-4 h-4 text-green-600"></i> Save Natural Gas (m³)
-          </div>
-          <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-            Use lids while heating or cooking, match burner flame size to the pot base, fix leaks or pilot waste early, and use pressure cookers to shorten burn time.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-green-50/60 border border-green-100">
-          <div class="font-bold text-gray-900 flex items-center gap-2">
-            <i data-lucide="sprout" class="w-4 h-4 text-green-600"></i> Plant &amp; Care for Native Trees
-          </div>
-          <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-            Plant native, drought-resilient saplings along streets, campuses, and open plots—and water/protect them regularly so they survive and absorb CO₂ long-term.
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -700,8 +809,8 @@
   <!-- AI-Powered Recommendations Section -->
   <section id="recommendations" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20 space-y-6">
     <div class="text-center">
-      <h2 class="text-3xl font-extrabold text-gray-900">AI-Powered Recommendations</h2>
-      <p class="text-sm sm:text-base text-gray-500 mt-1.5">Actionable insights to reduce your carbon footprint</p>
+      <h2 class="text-3xl font-extrabold text-gray-900">AI-Powered Recommendations &amp; Actionable Ways to Cut Carbon</h2>
+      <p class="text-sm sm:text-base text-gray-500 mt-1.5">Practical steps to reduce emissions and unlock petrol, power &amp; tree rewards</p>
     </div>
 
     <!-- Total Potential Reduction Banner Card -->
@@ -723,15 +832,15 @@
               <i data-lucide="zap" class="w-4 h-4"></i>
             </div>
             <div>
-              <h4 class="font-bold text-gray-900">Switch to Renewable Energy</h4>
+              <h4 class="font-bold text-gray-900">Switch to Rooftop Solar &amp; Green Tariff</h4>
               <div class="flex items-center gap-2 mt-1.5">
                 <span class="bg-red-100 text-red-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">High Priority</span>
-                <span class="bg-gray-100 text-gray-700 text-[11px] font-medium px-2.5 py-0.5 rounded-full">Energy</span>
+                <span class="bg-blue-50 text-blue-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Unlocks Electric Bill Rebate</span>
               </div>
             </div>
           </div>
           <p class="text-sm text-gray-600 mt-4 leading-relaxed">
-            Install solar panels or purchase renewable energy certificates to offset grid power emissions. Consider a mix of on-site solar and grid renewable energy.
+            Shift daytime appliances to solar or opt into your utility's green power tariff. Unplug idle chargers, set AC to 24°C, and replace old fans/bulbs with BLDC &amp; LED fixtures to cut electricity bills by 20–30%.
           </p>
         </div>
         <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -745,23 +854,23 @@
         <div>
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-lg bg-green-50 text-green-600 flex items-center justify-center shrink-0">
-              <i data-lucide="settings" class="w-4 h-4"></i>
+              <i data-lucide="fuel" class="w-4 h-4"></i>
             </div>
             <div>
-              <h4 class="font-bold text-gray-900">Implement Real-Time Monitoring System</h4>
+              <h4 class="font-bold text-gray-900">Cut Vehicle Fuel via Carpooling &amp; Eco-Driving</h4>
               <div class="flex items-center gap-2 mt-1.5">
                 <span class="bg-red-100 text-red-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">High Priority</span>
-                <span class="bg-gray-100 text-gray-700 text-[11px] font-medium px-2.5 py-0.5 rounded-full">Efficiency</span>
+                <span class="bg-amber-50 text-amber-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Unlocks Petrol Pump Voucher</span>
               </div>
             </div>
           </div>
           <p class="text-sm text-gray-600 mt-4 leading-relaxed">
-            Install IoT sensors and automated monitoring systems to track energy consumption in real-time, enabling quick identification and resolution of inefficiencies.
+            Maintain proper tire pressure, turn off engines at signals longer than 30 seconds, combine short errands into one trip, and carpool or use metro/EVs twice a week to save up to 25% on petrol/diesel.
           </p>
         </div>
         <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
           <span class="text-gray-500 font-medium">Potential<br>Savings</span>
-          <span id="recSaving2" class="text-base font-bold text-green-600">0.0 tCO₂e/year</span>
+          <span id="recSaving3" class="text-base font-bold text-green-600">0.0 tCO₂e/year</span>
         </div>
       </div>
 
@@ -770,23 +879,23 @@
         <div>
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-lg bg-green-50 text-green-600 flex items-center justify-center shrink-0">
-              <i data-lucide="fuel" class="w-4 h-4"></i>
+              <i data-lucide="settings" class="w-4 h-4"></i>
             </div>
             <div>
-              <h4 class="font-bold text-gray-900">Optimize Vehicle Fuel &amp; Electrification</h4>
+              <h4 class="font-bold text-gray-900">Weekly Smart Meter &amp; Limit Tracking</h4>
               <div class="flex items-center gap-2 mt-1.5">
                 <span class="bg-red-100 text-red-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">High Priority</span>
-                <span class="bg-gray-100 text-gray-700 text-[11px] font-medium px-2.5 py-0.5 rounded-full">Vehicle Fuel</span>
+                <span class="bg-gray-100 text-gray-700 text-[11px] font-medium px-2.5 py-0.5 rounded-full">Efficiency</span>
               </div>
             </div>
           </div>
           <p class="text-sm text-gray-600 mt-4 leading-relaxed">
-            Transition conventional fuel vehicles to electric or hybrid alternatives where possible. Implement scheduled maintenance and eco-driving habits to cut fuel consumption.
+            Log your meter and fuel readings every month before hitting your 8.0 tCO₂e cap. Early tracking stops hidden energy leaks and earns +250 EcoPoints automatically every month you stay in the green zone.
           </p>
         </div>
         <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
           <span class="text-gray-500 font-medium">Potential<br>Savings</span>
-          <span id="recSaving3" class="text-base font-bold text-green-600">0.0 tCO₂e/year</span>
+          <span id="recSaving2" class="text-base font-bold text-green-600">0.0 tCO₂e/year</span>
         </div>
       </div>
 
@@ -798,7 +907,7 @@
               <i data-lucide="sliders" class="w-4 h-4"></i>
             </div>
             <div>
-              <h4 class="font-bold text-gray-900">Energy Efficiency Upgrades</h4>
+              <h4 class="font-bold text-gray-900">5-Star Appliance &amp; Thermal Insulation Upgrades</h4>
               <div class="flex items-center gap-2 mt-1.5">
                 <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Medium Priority</span>
                 <span class="bg-gray-100 text-gray-700 text-[11px] font-medium px-2.5 py-0.5 rounded-full">Efficiency</span>
@@ -806,7 +915,7 @@
             </div>
           </div>
           <p class="text-sm text-gray-600 mt-4 leading-relaxed">
-            Conduct an energy audit to identify inefficiencies. Upgrade to LED lighting, high-efficiency HVAC systems, improve insulation, and replace outdated equipment with energy-efficient models.
+            Upgrade heavy power consumers (ACs, refrigerators, water heaters) to 5-star inverter models and seal window gaps to prevent cooling loss.
           </p>
         </div>
         <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -823,7 +932,7 @@
               <i data-lucide="truck" class="w-4 h-4"></i>
             </div>
             <div>
-              <h4 class="font-bold text-gray-900">Fleet Route Optimization &amp; Telematics</h4>
+              <h4 class="font-bold text-gray-900">Fleet Route Optimization &amp; EV Transition</h4>
               <div class="flex items-center gap-2 mt-1.5">
                 <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Medium Priority</span>
                 <span class="bg-gray-100 text-gray-700 text-[11px] font-medium px-2.5 py-0.5 rounded-full">Fleet</span>
@@ -831,7 +940,7 @@
             </div>
           </div>
           <p class="text-sm text-gray-600 mt-4 leading-relaxed">
-            Implement GPS-based route optimization, driver training programs, and telematics to monitor fuel consumption. Consider transitioning to electric or hybrid vehicles for short-distance routes.
+            Batch deliveries using GPS route optimization to eliminate empty return trips and transition short-haul urban routes to electric two-wheelers or vans.
           </p>
         </div>
         <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -848,15 +957,15 @@
               <i data-lucide="sprout" class="w-4 h-4"></i>
             </div>
             <div>
-              <h4 class="font-bold text-gray-900">Carbon Offset Programs</h4>
+              <h4 class="font-bold text-gray-900">Community Tree Plantation &amp; Carbon Offsets</h4>
               <div class="flex items-center gap-2 mt-1.5">
-                <span class="bg-gray-100 text-gray-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Low Priority</span>
-                <span class="bg-gray-100 text-gray-700 text-[11px] font-medium px-2.5 py-0.5 rounded-full">Efficiency</span>
+                <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Unlocks Tree Planting</span>
+                <span class="bg-gray-100 text-gray-700 text-[11px] font-medium px-2.5 py-0.5 rounded-full">Nature Offset</span>
               </div>
             </div>
           </div>
           <p class="text-sm text-gray-600 mt-4 leading-relaxed">
-            While reducing emissions should be the priority, consider investing in verified carbon offset projects for remaining emissions. Focus on nature-based solutions like reforestation or renewable energy projects in developing regions.
+            A single mature tree absorbs ~22 kg of CO₂ per year. Redeem your EcoPoints in the Rewards section above to sponsor geo-tagged native saplings and neutralize unavoidable emissions.
           </p>
         </div>
         <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -868,11 +977,10 @@
 
     <!-- Implementation Notes Card -->
     <div class="bg-white rounded-2xl p-6 sm:p-8 border border-green-100/80 shadow-sm space-y-3 text-sm text-gray-600 leading-relaxed">
-      <h3 class="text-lg font-bold text-gray-900">Implementation Notes</h3>
-      <p><strong class="text-gray-900">High Priority:</strong> These recommendations offer the greatest potential impact and should be implemented first. They typically have shorter payback periods and significant emission reductions.</p>
-      <p><strong class="text-gray-900">Medium Priority:</strong> Valuable improvements that complement high-priority actions. Consider implementing these as part of a phased approach.</p>
-      <p><strong class="text-gray-900">Low Priority:</strong> Long-term strategies or supplementary measures to achieve net-zero goals once major emission sources are addressed.</p>
-      <p class="pt-1 text-xs text-gray-500"><strong class="text-gray-700">Next Steps:</strong> Replace coarse emission factors with official local/regional values, add automated data ingestion, improve forecasting models with additional covariates, and integrate with reporting standards (GHG Protocol, CDP).</p>
+      <h3 class="text-lg font-bold text-gray-900">How Limits &amp; Rewards Work Together</h3>
+      <p><strong class="text-gray-900">1. Stay Under Your Monthly Cap:</strong> Keep your monthly footprint below your configured safety cap (default 8.0 tCO₂e) to stay in the green zone and earn 250 EcoPoints per month.</p>
+      <p><strong class="text-gray-900">2. Beat Your Previous Month:</strong> Every time your new month's emissions drop below your previous month, you earn an extra 400 EcoPoints.</p>
+      <p><strong class="text-gray-900">3. Claim Real Benefits:</strong> Use your EcoPoints to generate Petrol Pump Cashback codes, Electric Bill Rebates, or sponsor real Tree Plantations—all saved permanently on your device.</p>
     </div>
   </section>
 
@@ -894,27 +1002,27 @@
       <div>
         <h4 class="font-bold text-sm text-gray-900 mb-3">Product</h4>
         <ul class="space-y-2 text-xs text-gray-500">
-          <li><a href="#data-entry" class="hover:text-green-600">Features</a></li>
-          <li><a href="#forecast" class="hover:text-green-600">Forecasting</a></li>
-          <li><a href="#recommendations" class="hover:text-green-600">Documentation</a></li>
+          <li><a href="#data-entry" class="hover:text-green-600">Manual &amp; CSV Entry</a></li>
+          <li><a href="#limits-monitor" class="hover:text-green-600">Emission Limits</a></li>
+          <li><a href="#rewards" class="hover:text-green-600">Petrol &amp; Bill Rewards</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 class="font-bold text-sm text-gray-900 mb-3">Company</h4>
+        <h4 class="font-bold text-sm text-gray-900 mb-3">Analytics</h4>
         <ul class="space-y-2 text-xs text-gray-500">
-          <li><a href="#" class="hover:text-green-600">About</a></li>
-          <li><a href="#" class="hover:text-green-600">Blog</a></li>
-          <li><a href="#" class="hover:text-green-600">Careers</a></li>
+          <li><a href="#analytics" class="hover:text-green-600">Breakdown Charts</a></li>
+          <li><a href="#forecast" class="hover:text-green-600">AI Forecasting</a></li>
+          <li><a href="#recommendations" class="hover:text-green-600">Reduction Guide</a></li>
         </ul>
       </div>
 
       <div>
         <h4 class="font-bold text-sm text-gray-900 mb-3">Resources</h4>
         <ul class="space-y-2 text-xs text-gray-500">
-          <li><a href="#" class="hover:text-green-600">Help Center</a></li>
-          <li><a href="#" class="hover:text-green-600">API Reference</a></li>
-          <li><a href="#" class="hover:text-green-600">Community</a></li>
+          <li><a href="#rewards" class="hover:text-green-600">Plant Trees</a></li>
+          <li><a href="#limits-monitor" class="hover:text-green-600">Control Actions</a></li>
+          <li><a href="#data-entry" class="hover:text-green-600">Sample CSV</a></li>
         </ul>
       </div>
     </div>
@@ -923,29 +1031,24 @@
   <script>
     lucide.createIcons();
 
-    // 5-Second Opening Tree-Planting Animation Controller
-    (function handleIntroSplash() {
-      const splash = document.getElementById('introSplash');
-      const skipBtn = document.getElementById('skipIntroBtn');
-      const SEEN_KEY = 'ecotrack_tree_intro_seen_v1';
+    // 3-Second Intro Splash Controller (Runs on every open and page refresh)
+    const introSplash = document.getElementById('introSplash');
+    const skipSplashBtn = document.getElementById('skipSplashBtn');
+    function hideSplash() {
+      if (introSplash) introSplash.classList.add('fade-out');
+    }
+    const splashTimer = setTimeout(hideSplash, 3000);
+    if (skipSplashBtn) {
+      skipSplashBtn.addEventListener('click', () => {
+        clearTimeout(splashTimer);
+        hideSplash();
+      });
+    }
 
-      function hideSplash() {
-        splash.classList.add('fade-out');
-        setTimeout(() => splash.remove(), 550);
-      }
-
-      if (sessionStorage.getItem(SEEN_KEY)) {
-        splash.remove();
-        return;
-      }
-
-      sessionStorage.setItem(SEEN_KEY, '1');
-      skipBtn.addEventListener('click', hideSplash);
-      setTimeout(hideSplash, 5000);
-    })();
-
-    const STORAGE_KEY = 'ecotrack_personal_records_v1';
-    const CLAIMS_STORAGE_KEY = 'ecotrack_claimed_perks_v1';
+    // Storage Keys (Permanent per device)
+    const STORAGE_KEY = 'ecotrack_personal_records_v2';
+    const CAP_STORAGE_KEY = 'ecotrack_monthly_cap_v2';
+    const VOUCHERS_STORAGE_KEY = 'ecotrack_claimed_vouchers_v2';
 
     // Standard emission factors (tCO2e per unit)
     const FACTORS = {
@@ -955,88 +1058,48 @@
       fleet: 0.0002        // tCO2e per km
     };
 
-    const PERK_POINTS = {
-      petrol: { pts: 150, label: 'Petrol Pump Fuel Rebate' },
-      electricity: { pts: 120, label: 'Electricity Bill Credit' },
-      trees: { pts: 200, label: 'Tree Plantation Drive' }
+    // Safe Threshold Caps (in tCO2e)
+    const CATEGORY_CAPS = {
+      electricity: 4.0, // 8,000 kWh
+      fuel: 1.6,        // 600 Liters
+      gas: 1.0,         // 500 m3
+      fleet: 1.0        // 5,000 km
     };
 
+    // Load permanent personal state from device
     let records = [];
-    let claimedPerks = [];
+    let monthlyCap = 8.0;
+    let claimedVouchers = [];
 
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
+      const savedRecords = localStorage.getItem(STORAGE_KEY);
+      if (savedRecords) {
+        const parsed = JSON.parse(savedRecords);
         if (Array.isArray(parsed)) records = parsed;
       }
-      const savedClaims = localStorage.getItem(CLAIMS_STORAGE_KEY);
-      if (savedClaims) {
-        const parsedClaims = JSON.parse(savedClaims);
-        if (Array.isArray(parsedClaims)) claimedPerks = parsedClaims;
+      const savedCap = parseFloat(localStorage.getItem(CAP_STORAGE_KEY));
+      if (!isNaN(savedCap) && savedCap > 0) monthlyCap = savedCap;
+
+      const savedVouchers = localStorage.getItem(VOUCHERS_STORAGE_KEY);
+      if (savedVouchers) {
+        const parsedV = JSON.parse(savedVouchers);
+        if (Array.isArray(parsedV)) claimedVouchers = parsedV;
       }
     } catch (err) {
       records = [];
-      claimedPerks = [];
     }
 
-    function saveRecordsToDevice() {
+    document.getElementById('monthlyCapInput').value = monthlyCap.toFixed(1);
+
+    function saveAllToDevice() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        localStorage.setItem(CAP_STORAGE_KEY, String(monthlyCap));
+        localStorage.setItem(VOUCHERS_STORAGE_KEY, JSON.stringify(claimedVouchers));
       } catch (err) {
         console.error('Storage failed:', err);
       }
     }
-
-    function saveClaimsToDevice() {
-      try {
-        localStorage.setItem(CLAIMS_STORAGE_KEY, JSON.stringify(claimedPerks));
-      } catch (err) {
-        console.error('Claim storage failed:', err);
-      }
-    }
-
-    function renderClaimsUI() {
-      let totalPts = 0;
-      claimedPerks.forEach(id => {
-        if (PERK_POINTS[id]) totalPts += PERK_POINTS[id].pts;
-      });
-
-      document.getElementById('greenCreditsTotal').textContent = `${totalPts} pts`;
-      document.getElementById('claimedCountLabel').textContent = `${claimedPerks.length} perk${claimedPerks.length === 1 ? '' : 's'} claimed`;
-
-      document.querySelectorAll('.claim-perk-btn').forEach(btn => {
-        const id = btn.getAttribute('data-claim-id');
-        const isClaimed = claimedPerks.includes(id);
-        if (isClaimed) {
-          btn.textContent = 'Claimed ✓';
-          btn.className = 'claim-perk-btn bg-green-100 text-green-800 border border-green-200 text-xs font-semibold px-3.5 py-2 rounded-lg transition';
-        } else {
-          btn.textContent = 'Claim Perk';
-          btn.className = 'claim-perk-btn bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition';
-        }
-      });
-    }
-
-    document.querySelectorAll('.claim-perk-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-claim-id');
-        const info = PERK_POINTS[id];
-        if (!info) return;
-
-        const banner = document.getElementById('claimStatusBanner');
-        if (!claimedPerks.includes(id)) {
-          claimedPerks.push(id);
-          saveClaimsToDevice();
-          renderClaimsUI();
-          banner.textContent = `Claimed "${info.label}" (+${info.pts} Green Pts). Saved permanently on your device.`;
-          banner.classList.remove('hidden');
-        } else {
-          banner.textContent = `"${info.label}" is already claimed on your device.`;
-          banner.classList.remove('hidden');
-        }
-      });
-    });
 
     function formatMonthLabels(ym) {
       const [year, month] = ym.split('-');
@@ -1053,7 +1116,185 @@
       return +(r.electricity + r.fuel + r.gas + r.fleet).toFixed(2);
     }
 
-    // Initialize Charts (start blank for new users)
+    // Calculate Earned & Available EcoPoints from user's personal records
+    function calculateEcoPoints() {
+      if (records.length === 0) return 0;
+      const sorted = records.slice().sort((a, b) => a.ym.localeCompare(b.ym));
+      let earned = 0;
+
+      sorted.forEach((r, idx) => {
+        const tot = recordTotal(r);
+        if (tot <= monthlyCap) earned += 250; // Stayed within safe limit
+        if ((r.rawFuel || 0) === 0) earned += 300; // Zero fossil vehicle fuel month
+        if (idx > 0) {
+          const prevTot = recordTotal(sorted[idx - 1]);
+          if (tot < prevTot) earned += 400; // Reduced emissions vs previous month
+        }
+      });
+
+      const spent = claimedVouchers.reduce((sum, v) => sum + (v.cost || 0), 0);
+      return Math.max(0, earned - spent);
+    }
+
+    function renderRewardsWallet() {
+      const available = calculateEcoPoints();
+      document.getElementById('navEcoPoints').textContent = available;
+      document.getElementById('walletPointsDisplay').textContent = available;
+
+      const box = document.getElementById('claimedVouchersBox');
+      const list = document.getElementById('claimedVouchersList');
+
+      if (claimedVouchers.length === 0) {
+        box.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('hidden');
+      list.innerHTML = claimedVouchers.slice().reverse().map(v => `
+        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-gray-900">${v.title}</div>
+            <div class="text-[11px] text-gray-500 mt-0.5">Claimed on ${v.date}</div>
+          </div>
+          <span class="font-mono text-xs font-extrabold bg-white border border-amber-300 text-amber-900 px-2.5 py-1 rounded-lg">
+            ${v.code}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    window.claimReward = function(title, cost, prefix) {
+      const available = calculateEcoPoints();
+      if (records.length === 0) {
+        alert('Add at least one month of data first to start earning EcoPoints!');
+        document.getElementById('data-entry').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (available < cost) {
+        alert(`You need ${cost} EcoPoints for "${title}" (you currently have ${available} EcoPoints). Keep your emissions below your safe limit or reduce next month's usage to earn more!`);
+        return;
+      }
+
+      const randomCode = `${prefix}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+      const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      claimedVouchers.push({ title, cost, code: randomCode, date: today });
+      saveAllToDevice();
+      renderRewardsWallet();
+      alert(`Congratulations! Claimed "${title}".\nYour Voucher Code: ${randomCode}\n(Saved permanently on this device)`);
+    };
+
+    // Update Safety Limits Monitor & Control Action Plan
+    function updateLimitsMonitor() {
+      document.getElementById('displayMonthlyCap').textContent = monthlyCap.toFixed(1);
+      document.getElementById('safeCapInline').textContent = `${monthlyCap.toFixed(1)} tCO₂e`;
+
+      const alertBox = document.getElementById('limitExceededAlert');
+      const safeBox = document.getElementById('limitSafeAlert');
+      const bar = document.getElementById('capProgressBar');
+      const badge = document.getElementById('capStatusBadge');
+      const label = document.getElementById('capStatusLabel');
+
+      if (records.length === 0) {
+        label.textContent = `Latest Month Usage: 0.0 / ${monthlyCap.toFixed(1)} tCO₂e`;
+        badge.textContent = 'Ready to Track';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700';
+        bar.style.width = '0%';
+        bar.className = 'h-full bg-green-600 rounded-full transition-all duration-500';
+        alertBox.classList.add('hidden');
+        safeBox.classList.remove('hidden');
+
+        ['Elec', 'Fuel', 'Gas', 'Fleet'].forEach((k, idx) => {
+          const caps = ['4.0', '1.6', '1.0', '1.0'];
+          document.getElementById(`lim${k}Text`).textContent = `0 / ${caps[idx]} t`;
+          document.getElementById(`lim${k}Bar`).style.width = '0%';
+        });
+        return;
+      }
+
+      const latest = records[records.length - 1];
+      const latestTotal = recordTotal(latest);
+      const pct = Math.min(100, Math.round((latestTotal / monthlyCap) * 100));
+
+      label.textContent = `Latest Month (${latest.fullLabel}): ${latestTotal.toFixed(2)} / ${monthlyCap.toFixed(1)} tCO₂e`;
+      bar.style.width = `${pct}%`;
+
+      // Category bars
+      const catData = [
+        { key: 'Elec', val: latest.electricity, cap: CATEGORY_CAPS.electricity },
+        { key: 'Fuel', val: latest.fuel, cap: CATEGORY_CAPS.fuel },
+        { key: 'Gas', val: latest.gas, cap: CATEGORY_CAPS.gas },
+        { key: 'Fleet', val: latest.fleet, cap: CATEGORY_CAPS.fleet }
+      ];
+
+      const overCategories = [];
+      catData.forEach(c => {
+        const cPct = Math.min(100, Math.round((c.val / c.cap) * 100));
+        const cBar = document.getElementById(`lim${c.key}Bar`);
+        document.getElementById(`lim${c.key}Text`).textContent = `${c.val.toFixed(2)} / ${c.cap.toFixed(1)} t`;
+        cBar.style.width = `${cPct}%`;
+        if (c.val > c.cap) {
+          cBar.className = 'h-full bg-red-600 rounded-full transition-all';
+          overCategories.push(c.key);
+        } else if (cPct >= 80) {
+          cBar.className = 'h-full bg-amber-500 rounded-full transition-all';
+        } else {
+          cBar.className = 'h-full bg-green-600 rounded-full transition-all';
+        }
+      });
+
+      if (latestTotal > monthlyCap || overCategories.length > 0) {
+        const excess = Math.max(0, latestTotal - monthlyCap).toFixed(2);
+        badge.textContent = latestTotal > monthlyCap ? `Exceeded by ${excess} tCO₂e!` : 'Category Limit Crossed!';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 font-bold';
+        bar.className = 'h-full bg-red-600 rounded-full transition-all duration-500';
+
+        safeBox.classList.add('hidden');
+        alertBox.classList.remove('hidden');
+
+        document.getElementById('alertHeadline').textContent =
+          latestTotal > monthlyCap
+            ? `Alert: You Exceeded Your ${monthlyCap.toFixed(1)} tCO₂e Limit by ${excess} tCO₂e!`
+            : `Alert: High Usage Detected in ${overCategories.join(', ')}!`;
+
+        const recoverySteps = [];
+        if (latest.electricity > CATEGORY_CAPS.electricity || latestTotal > monthlyCap) {
+          recoverySteps.push(`<li><strong>Cut Electricity Immediately:</strong> Shift heavy loads off-peak, raise AC thermostat by 2°C, and switch idle appliances off at the wall to save ~15–20% kWh next month.</li>`);
+        }
+        if (latest.fuel > CATEGORY_CAPS.fuel || latestTotal > monthlyCap) {
+          recoverySteps.push(`<li><strong>Bring Vehicle Fuel Back Under 600 L:</strong> Carpool 2 days/week, check tire inflation, eliminate engine idling, and use public transit/EVs for trips under 5 km.</li>`);
+        }
+        if (latest.gas > CATEGORY_CAPS.gas) {
+          recoverySteps.push(`<li><strong>Reduce Natural Gas Usage:</strong> Service burners/boilers for complete combustion and use induction heating where possible.</li>`);
+        }
+        if (latest.fleet > CATEGORY_CAPS.fleet) {
+          recoverySteps.push(`<li><strong>Optimize Fleet Routes:</strong> Consolidate multi-stop deliveries and enforce a 60–70 km/h eco-speed cap across drivers.</li>`);
+        }
+        recoverySteps.push(`<li><strong>Neutralize Excess Now:</strong> Plant <strong>${Math.max(1, Math.ceil((latestTotal - monthlyCap) * 45))} trees</strong> or redeem EcoPoints in the Rewards section to offset the spike.</li>`);
+
+        document.getElementById('recoveryStepsList').innerHTML = recoverySteps.join('');
+      } else {
+        badge.textContent = 'Within Safe Limit';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-green-100 text-green-800 font-bold';
+        bar.className = 'h-full bg-green-600 rounded-full transition-all duration-500';
+        alertBox.classList.add('hidden');
+        safeBox.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('saveCapBtn').addEventListener('click', () => {
+      const val = parseFloat(document.getElementById('monthlyCapInput').value);
+      if (isNaN(val) || val <= 0) {
+        alert('Please enter a valid positive number for your monthly carbon limit.');
+        return;
+      }
+      monthlyCap = val;
+      saveAllToDevice();
+      updateLimitsMonitor();
+      renderRewardsWallet();
+    });
+
+    // Initialize Charts (all start completely blank)
     const breakdownChart = new Chart(document.getElementById('breakdownChart'), {
       type: 'doughnut',
       data: {
@@ -1207,7 +1448,7 @@
           <td class="py-2.5 px-3">${r.rawFuel || 0} L</td>
           <td class="py-2.5 px-3">${r.rawGas || 0} m³</td>
           <td class="py-2.5 px-3">${r.rawFleet || 0} km</td>
-          <td class="py-2.5 px-3 font-bold text-green-700">${recordTotal(r).toFixed(2)}</td>
+          <td class="py-2.5 px-3 font-bold ${recordTotal(r) > monthlyCap ? 'text-red-600' : 'text-green-700'}">${recordTotal(r).toFixed(2)}</td>
           <td class="py-2.5 px-3 text-right">
             <button type="button" onclick="deleteRecord('${r.ym}')" class="text-red-600 hover:text-red-800 font-medium">Delete</button>
           </td>
@@ -1217,13 +1458,15 @@
 
     window.deleteRecord = function(ym) {
       records = records.filter(r => r.ym !== ym);
-      saveRecordsToDevice();
+      saveAllToDevice();
       refreshDashboard();
     };
 
     function refreshDashboard() {
       records.sort((a, b) => a.ym.localeCompare(b.ym));
       renderSavedRecordsTable();
+      updateLimitsMonitor();
+      renderRewardsWallet();
 
       const hasData = records.length > 0;
       toggleEmptyStates(hasData);
@@ -1263,9 +1506,11 @@
         trendEl.className = 'text-3xl font-extrabold text-gray-500 mt-3';
       }
 
+      // Update Breakdown Donut
       breakdownChart.data.datasets[0].data = [latest.electricity, latest.fuel, latest.gas, latest.fleet];
       breakdownChart.update();
 
+      // Update Trends & Stacked Bar Charts (last 12 records)
       const recent = records.slice(-12);
       trendsChart.data.labels = recent.map(r => r.label);
       trendsChart.data.datasets[0].data = recent.map(r => recordTotal(r));
@@ -1278,6 +1523,7 @@
       sourceBarChart.data.datasets[3].data = recent.map(r => r.fleet);
       sourceBarChart.update();
 
+      // Update Recommendations dynamically based on user's annual scale
       const annualElec = latest.electricity * 12;
       const annualFuel = latest.fuel * 12;
       const annualFleet = latest.fleet * 12;
@@ -1433,9 +1679,9 @@
         parseFloat(rawFleetStr) || 0
       );
 
-      saveRecordsToDevice();
+      saveAllToDevice();
       refreshDashboard();
-      showFeedback(`Saved ${entry.fullLabel} (${recordTotal(entry)} tCO₂e) permanently to this device.`);
+      showFeedback(`Saved ${entry.fullLabel} (${recordTotal(entry)} tCO₂e) permanently to this device. Check your updated Limits & EcoPoints below!`);
     });
 
     // CSV File Parsing & Upload
@@ -1482,7 +1728,7 @@
         return;
       }
 
-      saveRecordsToDevice();
+      saveAllToDevice();
       refreshDashboard();
       showFeedback(`Imported ${importedCount} month(s) from CSV and saved permanently on this device.`);
     }
@@ -1530,9 +1776,9 @@
       e.stopPropagation();
       const sample = [
         'date,electricity_kwh,fuel_liters,gas_m3,fleet_km',
-        '2026-10,13800,390,295,2650',
-        '2026-11,13200,360,280,2500',
-        '2026-12,12400,310,250,2200'
+        '2026-10,6200,320,210,2400',
+        '2026-11,5400,260,190,2100',
+        '2026-12,4900,210,175,1800'
       ].join('\n');
       const blob = new Blob([sample], { type: 'text/csv' });
       const url = URL.createObjectURL(blob);
@@ -1545,10 +1791,12 @@
 
     // Clear All Personal Data from Device
     document.getElementById('clearAllDataBtn').addEventListener('click', () => {
-      if (records.length === 0) return;
-      if (confirm('Clear all your saved emission data from this device?')) {
+      if (records.length === 0 && claimedVouchers.length === 0) return;
+      if (confirm('Clear all your saved emission data and vouchers from this device?')) {
         records = [];
+        claimedVouchers = [];
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(VOUCHERS_STORAGE_KEY);
         document.getElementById('manualEntryForm').reset();
         document.getElementById('entryDate').value = '2026-12';
         document.getElementById('formFeedback').classList.add('hidden');
@@ -1561,7 +1809,7 @@
       document.getElementById(id).addEventListener('input', updateForecast);
     });
 
-    renderClaimsUI();
+    // Initial render
     refreshDashboard();
   </script>
 </body>
